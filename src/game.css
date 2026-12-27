@@ -85,3 +85,6 @@
 /* Selected tile stays in position until replaced, swapped or individually removed. */
 .g-chip.filled.g-tile-editing{outline:3px solid var(--g-accent);outline-offset:2px;box-shadow:0 3px 0 color-mix(in srgb,var(--g-accent),transparent 30%);}
 .g-tile-instruction{text-align:center;margin:0;font-size:.57em;line-height:1.3;min-height:1.3em;}
+
+/* Additional helpers use the same scene coordinates independently. */
+.g-extra-hero{position:absolute;z-index:3;pointer-events:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:visible}.g-extra-hero img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block;-webkit-user-drag:none}
