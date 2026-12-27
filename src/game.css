@@ -81,3 +81,7 @@
 @media(max-width:620px){.g-hero.g-hero-free{display:contents}.g-hero-free .g-bubble{padding:5px}}
 
 .g-chapter-list.wide{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.g-chapter-list.wide .g-chapter-card{min-height:84px}.g-toc .g-chapter-card strong{hyphens:auto;overflow-wrap:anywhere}
+
+/* Selected tile stays in position until replaced, swapped or individually removed. */
+.g-chip.filled.g-tile-editing{outline:3px solid var(--g-accent);outline-offset:2px;box-shadow:0 3px 0 color-mix(in srgb,var(--g-accent),transparent 30%);}
+.g-tile-instruction{text-align:center;margin:0;font-size:.57em;line-height:1.3;min-height:1.3em;}
