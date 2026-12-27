@@ -21,3 +21,28 @@
 .g-cloze input{width:min(230px,80%);max-width:100%;margin:2px 3px;padding:.2em .4em;border:1px solid var(--g-accent);background:var(--g-cell);border-radius:7px;line-height:1.4}
 .g-select-fragment{display:inline;white-space:normal;background:transparent;padding:3px 4px;line-height:1.45;border:1px solid transparent;border-radius:6px;max-width:100%;text-align:left}
 .g-select-fragment:hover,.g-select-fragment.picked{background:var(--g-selected);border-color:var(--g-accent)}.g-group{display:grid;gap:8px}.g-group-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px;border-radius:10px;background:var(--g-bg);flex-wrap:wrap;font-size:.77em}.g-group-row strong{min-width:0;max-width:100%;flex:1;overflow-wrap:anywhere}.g-group-choices{display:flex;gap:5px;flex-wrap:wrap}.g-group-choices .g-btn{font-size:.85em!important}.g-option-img{display:block;width:min(180px,100%);height:85px;object-fit:contain;margin:4px auto;border-radius:8px}
+
+/* Independent typography and button scales; defaults keep the established visual style. */
+.g-intro,.g-cover{--g-actionScale:1;--g-titleScale:1}
+.g-intro-start,.g-cover{--g-titleScale:var(--g-startTitleScale,1);--g-actionScale:var(--g-playTextScale,1)}
+.g-intro-win{--g-titleScale:var(--g-winTitleScale,1);--g-actionScale:var(--g-winButtonScale,1)}
+.g-intro-lose{--g-titleScale:var(--g-loseTitleScale,1);--g-actionScale:var(--g-loseButtonScale,1)}
+.g-intro h1{font-size:calc(clamp(28px,4.4vw,58px) * var(--g-titleScale));max-width:100%;overflow-wrap:anywhere}
+.g-cover h1{font-size:calc(clamp(24px,4vw,48px) * var(--g-titleScale));max-width:100%;overflow-wrap:anywhere}
+.g-intro .g-btn,.g-cover .g-btn{font-size:calc(.75em * var(--g-actionScale))!important}
+.g-intro-start>.g-btn[data-g="start"]{width:var(--g-playWidth,30%);max-width:100%;min-width:min(100%,3em);display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.g-intro-start>.g-btn[data-g="start"]:has(img){background:none;border:0;padding:0}
+.g-intro-start .g-play-image{width:100%;max-height:none;height:auto}
+.g-cover .g-free-play .g-btn{overflow-wrap:anywhere}
+.g-top-title strong{font-size:calc(.84em * var(--g-gameTitleScale,1))}
+.g-play .g-btn:not(.g-group-choices .g-btn){font-size:calc(.75em * var(--g-buttonScale,1))!important}
+.g-play .g-icon{font-size:calc(.63em * var(--g-buttonScale,1))!important}
+.g-play .g-keyboard button{font-size:calc(.64em * var(--g-buttonScale,1))!important}
+.g-play .g-option{font-size:calc(.77em * var(--g-answerScale,1))!important}
+.g-play .g-chip,.g-play .g-select-fragment{font-size:calc(1em * var(--g-answerScale,1))!important}
+.g-play .g-group-choices .g-btn{font-size:calc(.85em * var(--g-answerScale,1))!important}
+.g-play .g-punct-options .g-btn{font-size:calc(.72em * var(--g-answerScale,1))!important}
+.g-play .g-option-img{width:min(calc(180px * var(--g-answerScale,1)),100%);height:calc(85px * var(--g-answerScale,1))}
+.g-play .g-word,.g-play .g-punct-word{font-size:calc(1em * var(--g-answerScale,1))!important}
+@media(max-width:620px){.g-intro h1{font-size:calc(clamp(25px,7vw,40px) * var(--g-titleScale))}}
+.g-overlay .g-btn{font-size:calc(.75em * var(--g-buttonScale,1))!important}
