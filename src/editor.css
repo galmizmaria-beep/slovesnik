@@ -46,3 +46,7 @@
 .toc-toggle{font-size:15px}
 
 .preview-inner.layout-edit .g-extra-hero[data-layout]{position:absolute}.extra-hero-card{border:1px solid var(--line,#d5ded8);border-radius:12px;padding:10px;margin:9px 0;background:color-mix(in srgb,var(--panel,#fff),var(--accent,#2d7164) 4%)}.extra-hero-card .row{justify-content:space-between;align-items:center}.extra-hero-card .row strong{overflow-wrap:anywhere;min-width:0}.extra-hero-card .file-row{margin-bottom:5px}
+
+.preview-inner.toc-layout-edit [data-toc-layout]{outline:2px dashed #26a269;outline-offset:-2px;cursor:grab;touch-action:none;user-select:none;position:relative}
+.preview-inner.toc-layout-edit [data-toc-layout]::after{content:"";position:absolute;bottom:2px;right:2px;width:13px;height:13px;border:2px solid white;background:#26a269;box-shadow:0 0 0 1px #177642;border-radius:2px;cursor:ew-resize;z-index:9}
+.preview-inner.toc-layout-edit [data-toc-layout]:active{cursor:grabbing}

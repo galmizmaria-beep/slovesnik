@@ -88,3 +88,10 @@
 
 /* Additional helpers use the same scene coordinates independently. */
 .g-extra-hero{position:absolute;z-index:3;pointer-events:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:visible}.g-extra-hero img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block;-webkit-user-drag:none}
+
+/* Custom chapter window: percentages of available space keep it inside the slide. */
+.g-toc-wrap.g-toc-custom{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,1fr);padding:0;min-height:100%;height:auto;align-items:start;justify-items:start}
+.g-toc-custom .g-toc{position:relative;width:var(--toc-width,80%);max-width:100%;left:var(--toc-x,50%);top:var(--toc-y,0%);transform:translate(calc(-1 * var(--toc-x,50%)),calc(-1 * var(--toc-y,0%)));container-type:inline-size}
+@container(max-width:680px){.g-toc-custom .g-chapter-list.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:320px){.g-toc-custom .g-chapter-list,.g-toc-custom .g-chapter-list.wide{grid-template-columns:1fr}.g-toc-custom .g-toc-stats>span{min-width:0}.g-toc-custom .g-toc-foot [data-g=overall]{margin-left:0}}
+.g-toc-custom .g-toc-head,.g-toc-custom .g-toc-foot{overflow-wrap:anywhere}
