@@ -111,7 +111,7 @@ function normalize(p){
   let b=p.banks[key]||defaults.banks[key],items=Array.isArray(b.items)?b.items.filter(x=>x&&types[x.type]&&(key==='mix'||types[x.type][1]===key||types[x.type][1]==='any')).map(x=>{
    let q={...question(x.type),...x};q.id=/^[a-zA-Z0-9_-]{1,80}$/.test(String(q.id||''))?String(q.id):uid();
    for(let field of ['title','prompt','answer','text','passage','categories','groupItems','spoken','words','grid','path','completion','hint','explanation','image','audio','tokens','blank','pairs'])q[field]=String(q[field]??'');
-   while(all.has(q.id))q.id=uid();all.add(q.id);q.options=Array.isArray(q.options)?q.options.slice(0,40).map(String):[];q.correct=Array.isArray(q.correct)?q.correct.map(Number):[];q.optionImages=Array.isArray(q.optionImages)?q.optionImages.slice(0,q.options.length).map(x=>String(x||'')):[];return q;
+   while(all.has(q.id))q.id=uid();all.add(q.id);q.options=Array.isArray(q.options)?q.options.map(String):[];q.correct=Array.isArray(q.correct)?q.correct.map(Number):[];q.optionImages=Array.isArray(q.optionImages)?q.optionImages.slice(0,q.options.length).map(x=>String(x||'')):[];return q;
   }):[];out.banks[key]={items,rules:{...baseRules,...b.rules},design:{...baseDesign,...b.design,extraHeroes:normalizeExtraHeroes(b.design?.extraHeroes)},chapters:b.chapters};if(key==='mix')out.banks[key].sequence=Array.isArray(b.sequence)?b.sequence.map(String):[];
  }
  out.banks.mix.sequence=out.banks.mix.sequence.filter(id=>all.has(id));
